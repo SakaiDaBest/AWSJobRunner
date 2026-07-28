@@ -1,0 +1,32 @@
+# Argo CD Application — syncs the job-worker manifests from this repo.
+# Install Argo CD first (see docs/runbook.md), then:
+#   kubectl apply -f gitops/argocd/application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: job-worker
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    # Replace with your fork URL after cloning
+    repoURL: https://github.com/SakaiDaBest/AWSJobRunner.git
+    targetRevision: HEAD
+    path: gitops/apps/job-worker
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=false
+      - ApplyOutOfSyncOnly=true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas

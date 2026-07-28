@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: argocd
+  labels:
+    app.kubernetes.io/part-of: awsjobrunner
+---
+# Bootstrap note: install upstream Argo CD into this namespace:
+#   kubectl create namespace argocd
+#   kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+# Then apply gitops/argocd/application.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: awsjobrunner-gitops-readme
+  namespace: argocd
+data:
+  README: |
+    AWSJobRunner uses Argo CD to sync gitops/apps/job-worker.
+    CI builds/pushes immutable image digests; GitOps applies desired state.
