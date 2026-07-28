@@ -1,0 +1,80 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'ap-southeast-1' }}
+
+jobs:
+  build-and-deploy:
+    name: Build image, apply infra, update GitOps
+    runs-on: ubuntu-latest
+    if: ${{ vars.AWS_ROLE_ARN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Terraform apply
+        working-directory: terraform
+        run: |
+          terraform init -input=false
+          terraform apply -auto-approve -var="worker_image_tag=${{ github.sha }}"
+
+      - name: Login to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Resolve ECR repository
+        id: repo
+        working-directory: terraform
+        run: |
+          echo "url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
+          echo "cluster=$(terraform output -raw eks_cluster_name)" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push worker image
+        working-directory: worker
+        env:
+          IMAGE: ${{ steps.repo.outputs.url }}
+        run: |
+          docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
+
+      - name: Update GitOps image tag
+        run: |
+          # Terraform already rendered manifests; ensure image uses immutable SHA tag
+          sed -i "s|:latest|:${{ github.sha }}|g" gitops/apps/job-worker/deployment.yaml || true
+          if git diff --quiet; then
+            echo "No GitOps manifest changes"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add gitops/apps/job-worker/
+            git commit -m "chore(gitops): deploy worker ${{ github.sha }}"
+            git push
+          fi
+
+      - name: Configure kubectl
+        run: |
+          aws eks update-kubeconfig --name "${{ steps.repo.outputs.cluster }}" --region "$AWS_REGION"
+
+      - name: Sync worker (fallback if Argo CD not yet installed)
+        run: |
+          kubectl apply -k gitops/apps/job-worker/
+          kubectl rollout status deployment/job-worker -n default --timeout=180s || true
