@@ -1,0 +1,4 @@
+boto3==1.35.99
+Pillow==11.1.0
+pytest==8.3.4
+moto[sqs,s3,dynamodb]==5.0.28
