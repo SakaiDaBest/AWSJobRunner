@@ -1,0 +1,6 @@
+aws_region   = "ap-southeast-1"
+project      = "awsjobrunner"
+environment  = "dev"
+cluster_name = "job-runner"
+vpc_cidr     = "10.42.0.0/16"
+enable_keda  = true
