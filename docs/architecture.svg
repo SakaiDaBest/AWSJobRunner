@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="AWSJobRunner architecture">
+  <rect width="960" height="520" fill="#0f172a"/>
+  <text x="32" y="40" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700">AWSJobRunner  Event-driven Job Platform</text>
+  <text x="32" y="66" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">API Gateway � Lambda � SQS (+DLQ) � EKS Fargate + KEDA � S3 / DynamoDB</text>
+
+  <rect x="40" y="110" width="120" height="64" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="100" y="140" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Client</text>
+  <text x="100" y="158" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">POST/GET /jobs</text>
+
+  <path d="M160 142 H210" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="210" y="100" width="150" height="84" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="285" y="132" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">API Gateway</text>
+  <text x="285" y="152" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">HTTP API</text>
+  <text x="285" y="168" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">schema validate</text>
+
+  <path d="M360 142 H410" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="410" y="100" width="140" height="84" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+  <text x="480" y="132" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Lambda</text>
+  <text x="480" y="152" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">job-router</text>
+  <text x="480" y="168" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">enqueue + status</text>
+
+  <path d="M550 142 H600" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="600" y="90" width="140" height="104" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="670" y="128" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">SQS</text>
+  <text x="670" y="148" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">job-queue</text>
+  <text x="670" y="168" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">DLQ after 3 fails</text>
+  <text x="670" y="184" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">vis timeout 90s</text>
+
+  <path d="M670 194 V230" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="520" y="240" width="300" height="130" rx="12" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+  <text x="670" y="268" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">EKS Fargate</text>
+  <rect x="545" y="285" width="120" height="60" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="605" y="312" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Workers</text>
+  <text x="605" y="330" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">IRSA</text>
+  <rect x="685" y="285" width="110" height="60" rx="8" fill="#1e293b" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="740" y="312" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="600">KEDA</text>
+  <text x="740" y="330" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">scale 0�10</text>
+
+  <path d="M520 305 H430" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M520 340 H430" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="280" y="270" width="150" height="60" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="355" y="297" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">S3 results</text>
+  <text x="355" y="315" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">images + JSON</text>
+
+  <rect x="280" y="345" width="150" height="60" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+  <text x="355" y="372" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">DynamoDB</text>
+  <text x="355" y="390" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11">job-status</text>
+
+  <rect x="40" y="240" width="200" height="180" rx="12" fill="#111827" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="140" y="270" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Platform layer</text>
+  <text x="140" y="298" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Terraform modules</text>
+  <text x="140" y="320" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">GitHub Actions OIDC</text>
+  <text x="140" y="342" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Argo CD GitOps</text>
+  <text x="140" y="364" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Least-privilege IRSA</text>
+  <text x="140" y="386" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">CloudWatch SLO alarms</text>
+
+  <text x="32" y="480" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Correlation IDs flow: API � DynamoDB � SQS message � worker logs / EMF metrics</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#64748b"/>
+    </marker>
+  </defs>
+</svg>
