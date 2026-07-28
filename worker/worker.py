@@ -106,9 +106,11 @@ def update_status(job_id: str, status: str, **extra: Any) -> None:
     update_parts = ["#s = :s", "updated_at = :u"]
 
     for key, value in extra.items():
-        placeholder = f":{key}"
-        update_parts.append(f"{key} = {placeholder}")
-        expr_values[placeholder] = value
+        name_placeholder = f"#{key}"
+        value_placeholder = f":{key}"
+        expr_names[name_placeholder] = key
+        update_parts.append(f"{name_placeholder} = {value_placeholder}")
+        expr_values[value_placeholder] = value
 
     table.update_item(
         Key={"job_id": job_id},
